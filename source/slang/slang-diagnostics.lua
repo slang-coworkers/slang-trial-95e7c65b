@@ -890,6 +890,13 @@ err(
     span { loc = "location", message = "cannot use 'const' as a type modifier" }
 )
 
+err(
+    "bracket-attributes-after-struct",
+    20019,
+    "bracketed attributes after 'struct'",
+    span { loc = "location", message = "bracketed attributes are not allowed after the 'struct' keyword; they must be placed before it" }
+)
+
 warning(
     "unintended-empty-statement",
     20101,

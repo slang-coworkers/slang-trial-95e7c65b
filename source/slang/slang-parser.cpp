@@ -5732,17 +5732,15 @@ Decl* Parser::ParseStruct()
     ReadToken("struct");
     FillPosition(rs);
 
-    // The `struct` keyword may optionally be followed by
-    // attributes that appertain to the struct declaration
-    // itself, and not to any variables declared using this
-    // type specifier.
-    //
-    // TODO: We don't yet correctly associate attributes with
-    // a variable decarlation vs. a struct type when a variable
-    // is declared with a struct type specified.
-    //
+    // Bracketed attributes are not part of a `struct` declaration
+    // after the `struct` keyword; they appertain to the declaration
+    // through the modifier list that precedes it. Consuming them
+    // after the diagnostic lets parsing recover instead of tripping
+    // over the `[` on the way to the struct name.
     if (LookAheadToken(TokenType::LBracket))
     {
+        this->diagnose(Diagnostics::BracketAttributesAfterStruct{
+            .location = this->tokenReader.peekLoc()});
         Modifier** modifierLink = &rs->modifiers.first;
         ParseSquareBracketAttributes(this, &modifierLink);
     }

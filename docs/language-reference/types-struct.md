@@ -55,11 +55,6 @@ Member list:
   - *`subscript-op-decl`* is a [subscript operator declaration](#subscript-op).
   - *`function-call-op-decl`* is a [function call operator declaration](#function-call-op).
 
-> ⚠️ **Warning:** `Slangc` currently accepts bracketed attributes right after the **`'struct'`** keyword. This
-> is deprecated syntax and expected to be removed. Bracketed attributes should be added in *`modifier-list`*,
-> instead. ([Issue #9691](https://github.com/shader-slang/slang/issues/9691))
-
-
 ## Description
 
 A structure is a type consisting of an ordered sequence of members. A `struct` declaration has the following
